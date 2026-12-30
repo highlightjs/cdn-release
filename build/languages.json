@@ -1,0 +1,1627 @@
+{
+  "languages": [
+    {
+      "name": "abnf",
+      "prettyName": "Augmented Backus-Naur Form",
+      "categories": [
+        "syntax"
+      ],
+      "requires": []
+    },
+    {
+      "name": "accesslog",
+      "prettyName": "Apache Access Log",
+      "categories": [
+        "web",
+        "logs"
+      ],
+      "requires": []
+    },
+    {
+      "name": "actionscript",
+      "prettyName": "ActionScript",
+      "categories": [
+        "scripting"
+      ],
+      "requires": []
+    },
+    {
+      "name": "ada",
+      "prettyName": "Ada",
+      "categories": [],
+      "requires": []
+    },
+    {
+      "name": "angelscript",
+      "prettyName": "AngelScript",
+      "categories": [
+        "scripting"
+      ],
+      "requires": []
+    },
+    {
+      "name": "apache",
+      "prettyName": "Apache config",
+      "categories": [
+        "config",
+        "web"
+      ],
+      "requires": []
+    },
+    {
+      "name": "applescript",
+      "prettyName": "AppleScript",
+      "categories": [
+        "scripting"
+      ],
+      "requires": []
+    },
+    {
+      "name": "arcade",
+      "prettyName": "ArcGIS Arcade",
+      "categories": [
+        "scripting"
+      ],
+      "requires": []
+    },
+    {
+      "name": "arduino",
+      "prettyName": "Arduino",
+      "categories": [
+        "system"
+      ],
+      "requires": []
+    },
+    {
+      "name": "armasm",
+      "prettyName": "ARM Assembly",
+      "categories": [
+        "assembler"
+      ],
+      "requires": []
+    },
+    {
+      "name": "asciidoc",
+      "prettyName": "AsciiDoc",
+      "categories": [
+        "markup"
+      ],
+      "requires": [
+        "xml"
+      ]
+    },
+    {
+      "name": "aspectj",
+      "prettyName": "AspectJ",
+      "categories": [
+        "system"
+      ],
+      "requires": []
+    },
+    {
+      "name": "autohotkey",
+      "prettyName": "AutoHotkey",
+      "categories": [
+        "scripting"
+      ],
+      "requires": []
+    },
+    {
+      "name": "autoit",
+      "prettyName": "AutoIt",
+      "categories": [
+        "scripting"
+      ],
+      "requires": []
+    },
+    {
+      "name": "avrasm",
+      "prettyName": "AVR Assembly",
+      "categories": [
+        "assembler"
+      ],
+      "requires": []
+    },
+    {
+      "name": "awk",
+      "prettyName": "Awk",
+      "categories": [
+        "scripting"
+      ],
+      "requires": []
+    },
+    {
+      "name": "axapta",
+      "prettyName": "Microsoft X++",
+      "categories": [
+        "enterprise"
+      ],
+      "requires": []
+    },
+    {
+      "name": "bash",
+      "prettyName": "Bash",
+      "categories": [
+        "common",
+        "scripting"
+      ],
+      "requires": []
+    },
+    {
+      "name": "basic",
+      "prettyName": "BASIC",
+      "categories": [
+        "system"
+      ],
+      "requires": []
+    },
+    {
+      "name": "bnf",
+      "prettyName": "Backus–Naur Form",
+      "categories": [
+        "syntax"
+      ],
+      "requires": []
+    },
+    {
+      "name": "brainfuck",
+      "prettyName": "Brainfuck",
+      "categories": [],
+      "requires": []
+    },
+    {
+      "name": "c",
+      "prettyName": "C",
+      "categories": [
+        "common",
+        "system"
+      ],
+      "requires": []
+    },
+    {
+      "name": "cal",
+      "prettyName": "C/AL",
+      "categories": [
+        "enterprise"
+      ],
+      "requires": []
+    },
+    {
+      "name": "capnproto",
+      "prettyName": "Cap’n Proto",
+      "categories": [
+        "protocols"
+      ],
+      "requires": []
+    },
+    {
+      "name": "ceylon",
+      "prettyName": "Ceylon",
+      "categories": [
+        "system"
+      ],
+      "requires": []
+    },
+    {
+      "name": "clean",
+      "prettyName": "Clean",
+      "categories": [
+        "functional"
+      ],
+      "requires": []
+    },
+    {
+      "name": "clojure",
+      "prettyName": "Clojure",
+      "categories": [
+        "lisp"
+      ],
+      "requires": []
+    },
+    {
+      "name": "clojure-repl",
+      "prettyName": "Clojure REPL",
+      "categories": [
+        "lisp"
+      ],
+      "requires": [
+        "clojure"
+      ]
+    },
+    {
+      "name": "cmake",
+      "prettyName": "CMake",
+      "categories": [
+        "build-system"
+      ],
+      "requires": []
+    },
+    {
+      "name": "coffeescript",
+      "prettyName": "CoffeeScript",
+      "categories": [
+        "scripting"
+      ],
+      "requires": [
+        "javascript"
+      ]
+    },
+    {
+      "name": "cos",
+      "prettyName": "Caché Object Script",
+      "categories": [
+        "enterprise",
+        "scripting"
+      ],
+      "requires": [
+        "javascript",
+        "sql",
+        "xml"
+      ]
+    },
+    {
+      "name": "cpp",
+      "prettyName": "C++",
+      "categories": [
+        "common",
+        "system"
+      ],
+      "requires": []
+    },
+    {
+      "name": "crmsh",
+      "prettyName": "crmsh",
+      "categories": [
+        "config"
+      ],
+      "requires": []
+    },
+    {
+      "name": "crystal",
+      "prettyName": "Crystal",
+      "categories": [
+        "system"
+      ],
+      "requires": []
+    },
+    {
+      "name": "csharp",
+      "prettyName": "C#",
+      "categories": [
+        "common"
+      ],
+      "requires": []
+    },
+    {
+      "name": "csp",
+      "prettyName": "CSP",
+      "categories": [
+        "web"
+      ],
+      "requires": []
+    },
+    {
+      "name": "css",
+      "prettyName": "CSS",
+      "categories": [
+        "common",
+        "css",
+        "web"
+      ],
+      "requires": []
+    },
+    {
+      "name": "d",
+      "prettyName": "D",
+      "categories": [
+        "system"
+      ],
+      "requires": []
+    },
+    {
+      "name": "dart",
+      "prettyName": "Dart",
+      "categories": [
+        "scripting"
+      ],
+      "requires": [
+        "markdown"
+      ]
+    },
+    {
+      "name": "delphi",
+      "prettyName": "Delphi",
+      "categories": [
+        "system"
+      ],
+      "requires": []
+    },
+    {
+      "name": "diff",
+      "prettyName": "Diff",
+      "categories": [
+        "common"
+      ],
+      "requires": []
+    },
+    {
+      "name": "django",
+      "prettyName": "Django",
+      "categories": [
+        "template"
+      ],
+      "requires": [
+        "xml"
+      ]
+    },
+    {
+      "name": "dns",
+      "prettyName": "DNS Zone",
+      "categories": [
+        "config"
+      ],
+      "requires": []
+    },
+    {
+      "name": "dockerfile",
+      "prettyName": "Dockerfile",
+      "categories": [
+        "config"
+      ],
+      "requires": [
+        "bash"
+      ]
+    },
+    {
+      "name": "dos",
+      "prettyName": "Batch file (DOS)",
+      "categories": [
+        "scripting"
+      ],
+      "requires": []
+    },
+    {
+      "name": "dsconfig",
+      "prettyName": "dsconfig",
+      "categories": [
+        "enterprise",
+        "config"
+      ],
+      "requires": []
+    },
+    {
+      "name": "dts",
+      "prettyName": "Device Tree",
+      "categories": [
+        "config"
+      ],
+      "requires": []
+    },
+    {
+      "name": "dust",
+      "prettyName": "Dust",
+      "categories": [
+        "template"
+      ],
+      "requires": [
+        "xml"
+      ]
+    },
+    {
+      "name": "ebnf",
+      "prettyName": "Extended Backus-Naur Form",
+      "categories": [
+        "syntax"
+      ],
+      "requires": []
+    },
+    {
+      "name": "elixir",
+      "prettyName": "Elixir",
+      "categories": [
+        "functional"
+      ],
+      "requires": []
+    },
+    {
+      "name": "elm",
+      "prettyName": "Elm",
+      "categories": [
+        "functional"
+      ],
+      "requires": []
+    },
+    {
+      "name": "erb",
+      "prettyName": "ERB (Embedded Ruby)",
+      "categories": [
+        "template"
+      ],
+      "requires": [
+        "xml",
+        "ruby"
+      ]
+    },
+    {
+      "name": "erlang",
+      "prettyName": "Erlang",
+      "categories": [
+        "functional"
+      ],
+      "requires": []
+    },
+    {
+      "name": "erlang-repl",
+      "prettyName": "Erlang REPL",
+      "categories": [
+        "functional"
+      ],
+      "requires": []
+    },
+    {
+      "name": "excel",
+      "prettyName": "Excel formulae",
+      "categories": [
+        "enterprise"
+      ],
+      "requires": []
+    },
+    {
+      "name": "fix",
+      "prettyName": "FIX",
+      "categories": [],
+      "requires": []
+    },
+    {
+      "name": "fortran",
+      "prettyName": "Fortran",
+      "categories": [
+        "scientific"
+      ],
+      "requires": []
+    },
+    {
+      "name": "freedesktop",
+      "prettyName": "FreeDesktop Configs",
+      "categories": [
+        "config"
+      ],
+      "requires": []
+    },
+    {
+      "name": "fsharp",
+      "prettyName": "F#",
+      "categories": [
+        "functional"
+      ],
+      "requires": []
+    },
+    {
+      "name": "gams",
+      "prettyName": "GAMS",
+      "categories": [
+        "scientific"
+      ],
+      "requires": []
+    },
+    {
+      "name": "gauss",
+      "prettyName": "GAUSS",
+      "categories": [
+        "scientific"
+      ],
+      "requires": []
+    },
+    {
+      "name": "gcode",
+      "prettyName": "G-code (ISO 6983)",
+      "categories": [
+        "hardware"
+      ],
+      "requires": []
+    },
+    {
+      "name": "gherkin",
+      "prettyName": "Gherkin",
+      "categories": [],
+      "requires": []
+    },
+    {
+      "name": "glsl",
+      "prettyName": "GLSL",
+      "categories": [
+        "graphics"
+      ],
+      "requires": []
+    },
+    {
+      "name": "gml",
+      "prettyName": "GML",
+      "categories": [
+        "scripting"
+      ],
+      "requires": []
+    },
+    {
+      "name": "go",
+      "prettyName": "Go",
+      "categories": [
+        "common",
+        "system"
+      ],
+      "requires": []
+    },
+    {
+      "name": "golo",
+      "prettyName": "Golo",
+      "categories": [
+        "system"
+      ],
+      "requires": []
+    },
+    {
+      "name": "gradle",
+      "prettyName": "Gradle",
+      "categories": [
+        "build-system"
+      ],
+      "requires": []
+    },
+    {
+      "name": "graphql",
+      "prettyName": "GraphQL",
+      "categories": [
+        "web",
+        "common"
+      ],
+      "requires": []
+    },
+    {
+      "name": "groovy",
+      "prettyName": "Groovy",
+      "categories": [
+        "system"
+      ],
+      "requires": []
+    },
+    {
+      "name": "haml",
+      "prettyName": "HAML",
+      "categories": [
+        "template"
+      ],
+      "requires": [
+        "ruby"
+      ]
+    },
+    {
+      "name": "handlebars",
+      "prettyName": "Handlebars",
+      "categories": [
+        "template"
+      ],
+      "requires": [
+        "xml"
+      ]
+    },
+    {
+      "name": "haskell",
+      "prettyName": "Haskell",
+      "categories": [
+        "functional"
+      ],
+      "requires": []
+    },
+    {
+      "name": "haxe",
+      "prettyName": "Haxe",
+      "categories": [
+        "system"
+      ],
+      "requires": []
+    },
+    {
+      "name": "hsp",
+      "prettyName": "HSP",
+      "categories": [
+        "scripting"
+      ],
+      "requires": []
+    },
+    {
+      "name": "http",
+      "prettyName": "HTTP",
+      "categories": [
+        "protocols",
+        "web"
+      ],
+      "requires": []
+    },
+    {
+      "name": "hy",
+      "prettyName": "Hy",
+      "categories": [
+        "lisp"
+      ],
+      "requires": []
+    },
+    {
+      "name": "inform7",
+      "prettyName": "Inform 7",
+      "categories": [
+        "gaming"
+      ],
+      "requires": []
+    },
+    {
+      "name": "ini",
+      "prettyName": "TOML, also INI",
+      "categories": [
+        "common",
+        "config"
+      ],
+      "requires": []
+    },
+    {
+      "name": "irpf90",
+      "prettyName": "IRPF90",
+      "categories": [
+        "scientific"
+      ],
+      "requires": []
+    },
+    {
+      "name": "isbl",
+      "prettyName": "ISBL",
+      "categories": [
+        "enterprise"
+      ],
+      "requires": []
+    },
+    {
+      "name": "java",
+      "prettyName": "Java",
+      "categories": [
+        "common",
+        "enterprise"
+      ],
+      "requires": []
+    },
+    {
+      "name": "javascript",
+      "prettyName": "JavaScript",
+      "categories": [
+        "common",
+        "scripting",
+        "web"
+      ],
+      "requires": []
+    },
+    {
+      "name": "jboss-cli",
+      "prettyName": "JBoss CLI",
+      "categories": [
+        "config"
+      ],
+      "requires": []
+    },
+    {
+      "name": "json",
+      "prettyName": "JSON",
+      "categories": [
+        "common",
+        "protocols",
+        "web"
+      ],
+      "requires": []
+    },
+    {
+      "name": "julia",
+      "prettyName": "Julia",
+      "categories": [
+        "scientific"
+      ],
+      "requires": []
+    },
+    {
+      "name": "julia-repl",
+      "prettyName": "Julia REPL",
+      "categories": [
+        "scientific"
+      ],
+      "requires": [
+        "julia"
+      ]
+    },
+    {
+      "name": "kotlin",
+      "prettyName": "Kotlin",
+      "categories": [
+        "common"
+      ],
+      "requires": []
+    },
+    {
+      "name": "lasso",
+      "prettyName": "Lasso",
+      "categories": [
+        "database",
+        "web"
+      ],
+      "requires": []
+    },
+    {
+      "name": "latex",
+      "prettyName": "LaTeX",
+      "categories": [
+        "markup"
+      ],
+      "requires": []
+    },
+    {
+      "name": "ldif",
+      "prettyName": "LDIF",
+      "categories": [
+        "enterprise",
+        "config"
+      ],
+      "requires": []
+    },
+    {
+      "name": "leaf",
+      "prettyName": "Leaf",
+      "categories": [
+        "template"
+      ],
+      "requires": []
+    },
+    {
+      "name": "less",
+      "prettyName": "Less",
+      "categories": [
+        "common",
+        "css",
+        "web"
+      ],
+      "requires": []
+    },
+    {
+      "name": "lisp",
+      "prettyName": "Lisp",
+      "categories": [
+        "lisp"
+      ],
+      "requires": []
+    },
+    {
+      "name": "livecodeserver",
+      "prettyName": "LiveCode",
+      "categories": [
+        "enterprise"
+      ],
+      "requires": []
+    },
+    {
+      "name": "livescript",
+      "prettyName": "LiveScript",
+      "categories": [
+        "scripting"
+      ],
+      "requires": [
+        "javascript"
+      ]
+    },
+    {
+      "name": "llvm",
+      "prettyName": "LLVM IR",
+      "categories": [
+        "assembler"
+      ],
+      "requires": []
+    },
+    {
+      "name": "lsl",
+      "prettyName": "LSL (Linden Scripting Language)",
+      "categories": [
+        "scripting"
+      ],
+      "requires": []
+    },
+    {
+      "name": "lua",
+      "prettyName": "Lua",
+      "categories": [
+        "common",
+        "gaming",
+        "scripting"
+      ],
+      "requires": []
+    },
+    {
+      "name": "makefile",
+      "prettyName": "Makefile",
+      "categories": [
+        "common",
+        "build-system"
+      ],
+      "requires": []
+    },
+    {
+      "name": "markdown",
+      "prettyName": "Markdown",
+      "categories": [
+        "common",
+        "markup"
+      ],
+      "requires": [
+        "xml"
+      ]
+    },
+    {
+      "name": "mathematica",
+      "prettyName": "Wolfram Language",
+      "categories": [
+        "scientific"
+      ],
+      "requires": []
+    },
+    {
+      "name": "matlab",
+      "prettyName": "Matlab",
+      "categories": [
+        "scientific"
+      ],
+      "requires": []
+    },
+    {
+      "name": "maxima",
+      "prettyName": "Maxima",
+      "categories": [
+        "scientific"
+      ],
+      "requires": []
+    },
+    {
+      "name": "mel",
+      "prettyName": "MEL",
+      "categories": [
+        "graphics"
+      ],
+      "requires": []
+    },
+    {
+      "name": "mercury",
+      "prettyName": "Mercury",
+      "categories": [
+        "functional"
+      ],
+      "requires": []
+    },
+    {
+      "name": "mipsasm",
+      "prettyName": "MIPS Assembly",
+      "categories": [
+        "assembler"
+      ],
+      "requires": []
+    },
+    {
+      "name": "mizar",
+      "prettyName": "Mizar",
+      "categories": [
+        "scientific"
+      ],
+      "requires": []
+    },
+    {
+      "name": "mojolicious",
+      "prettyName": "Mojolicious",
+      "categories": [
+        "template"
+      ],
+      "requires": [
+        "xml",
+        "perl"
+      ]
+    },
+    {
+      "name": "monkey",
+      "prettyName": "Monkey",
+      "categories": [
+        "gaming"
+      ],
+      "requires": []
+    },
+    {
+      "name": "moonscript",
+      "prettyName": "MoonScript",
+      "categories": [
+        "scripting"
+      ],
+      "requires": []
+    },
+    {
+      "name": "n1ql",
+      "prettyName": "N1QL",
+      "categories": [
+        "database"
+      ],
+      "requires": []
+    },
+    {
+      "name": "nestedtext",
+      "prettyName": "NestedText",
+      "categories": [
+        "config"
+      ],
+      "requires": []
+    },
+    {
+      "name": "nginx",
+      "prettyName": "Nginx config",
+      "categories": [
+        "config",
+        "web"
+      ],
+      "requires": []
+    },
+    {
+      "name": "nim",
+      "prettyName": "Nim",
+      "categories": [
+        "system"
+      ],
+      "requires": []
+    },
+    {
+      "name": "nix",
+      "prettyName": "Nix",
+      "categories": [
+        "system"
+      ],
+      "requires": [
+        "markdown"
+      ]
+    },
+    {
+      "name": "node-repl",
+      "prettyName": "Node REPL",
+      "categories": [
+        "scripting"
+      ],
+      "requires": [
+        "javascript"
+      ]
+    },
+    {
+      "name": "nsis",
+      "prettyName": "NSIS",
+      "categories": [
+        "scripting"
+      ],
+      "requires": []
+    },
+    {
+      "name": "objectivec",
+      "prettyName": "Objective-C",
+      "categories": [
+        "common"
+      ],
+      "requires": []
+    },
+    {
+      "name": "ocaml",
+      "prettyName": "OCaml",
+      "categories": [
+        "functional"
+      ],
+      "requires": []
+    },
+    {
+      "name": "odin",
+      "prettyName": "Odin",
+      "categories": [
+        "system"
+      ],
+      "requires": []
+    },
+    {
+      "name": "openscad",
+      "prettyName": "OpenSCAD",
+      "categories": [
+        "scientific"
+      ],
+      "requires": []
+    },
+    {
+      "name": "oxygene",
+      "prettyName": "Oxygene",
+      "categories": [
+        "build-system"
+      ],
+      "requires": []
+    },
+    {
+      "name": "parser3",
+      "prettyName": "Parser3",
+      "categories": [
+        "template"
+      ],
+      "requires": [
+        "xml"
+      ]
+    },
+    {
+      "name": "perl",
+      "prettyName": "Perl",
+      "categories": [
+        "common"
+      ],
+      "requires": []
+    },
+    {
+      "name": "pf",
+      "prettyName": "Packet Filter config",
+      "categories": [
+        "config"
+      ],
+      "requires": []
+    },
+    {
+      "name": "pgsql",
+      "prettyName": "PostgreSQL and PL/pgSQL",
+      "categories": [
+        "database"
+      ],
+      "requires": []
+    },
+    {
+      "name": "php",
+      "prettyName": "PHP",
+      "categories": [
+        "common"
+      ],
+      "requires": []
+    },
+    {
+      "name": "php-template",
+      "prettyName": "PHP Template",
+      "categories": [
+        "common"
+      ],
+      "requires": [
+        "xml",
+        "php"
+      ]
+    },
+    {
+      "name": "plaintext",
+      "prettyName": "Plain text",
+      "categories": [
+        "common"
+      ],
+      "requires": []
+    },
+    {
+      "name": "pony",
+      "prettyName": "Pony",
+      "categories": [
+        "system"
+      ],
+      "requires": []
+    },
+    {
+      "name": "powershell",
+      "prettyName": "PowerShell",
+      "categories": [
+        "scripting"
+      ],
+      "requires": []
+    },
+    {
+      "name": "processing",
+      "prettyName": "Processing",
+      "categories": [
+        "graphics"
+      ],
+      "requires": []
+    },
+    {
+      "name": "profile",
+      "prettyName": "Python profiler",
+      "categories": [],
+      "requires": []
+    },
+    {
+      "name": "prolog",
+      "prettyName": "Prolog",
+      "categories": [
+        "functional"
+      ],
+      "requires": []
+    },
+    {
+      "name": "properties",
+      "prettyName": ".properties",
+      "categories": [
+        "config"
+      ],
+      "requires": []
+    },
+    {
+      "name": "protobuf",
+      "prettyName": "Protocol Buffers",
+      "categories": [
+        "protocols"
+      ],
+      "requires": []
+    },
+    {
+      "name": "puppet",
+      "prettyName": "Puppet",
+      "categories": [
+        "config"
+      ],
+      "requires": []
+    },
+    {
+      "name": "purebasic",
+      "prettyName": "PureBASIC",
+      "categories": [
+        "system"
+      ],
+      "requires": []
+    },
+    {
+      "name": "python",
+      "prettyName": "Python",
+      "categories": [
+        "common"
+      ],
+      "requires": []
+    },
+    {
+      "name": "python-repl",
+      "prettyName": "Python REPL",
+      "categories": [
+        "common"
+      ],
+      "requires": [
+        "python"
+      ]
+    },
+    {
+      "name": "q",
+      "prettyName": "Q",
+      "categories": [
+        "enterprise",
+        "functional",
+        "database"
+      ],
+      "requires": []
+    },
+    {
+      "name": "qml",
+      "prettyName": "QML",
+      "categories": [
+        "scripting"
+      ],
+      "requires": [
+        "xml"
+      ]
+    },
+    {
+      "name": "r",
+      "prettyName": "R",
+      "categories": [
+        "common",
+        "scientific"
+      ],
+      "requires": []
+    },
+    {
+      "name": "reasonml",
+      "prettyName": "ReasonML",
+      "categories": [
+        "functional"
+      ],
+      "requires": []
+    },
+    {
+      "name": "rib",
+      "prettyName": "RenderMan RIB",
+      "categories": [
+        "graphics"
+      ],
+      "requires": []
+    },
+    {
+      "name": "roboconf",
+      "prettyName": "Roboconf",
+      "categories": [
+        "config"
+      ],
+      "requires": []
+    },
+    {
+      "name": "rocq",
+      "prettyName": "Rocq",
+      "categories": [
+        "functional"
+      ],
+      "requires": []
+    },
+    {
+      "name": "routeros",
+      "prettyName": "MikroTik RouterOS script",
+      "categories": [
+        "scripting"
+      ],
+      "requires": []
+    },
+    {
+      "name": "rsl",
+      "prettyName": "RenderMan RSL",
+      "categories": [
+        "graphics"
+      ],
+      "requires": []
+    },
+    {
+      "name": "ruby",
+      "prettyName": "Ruby",
+      "categories": [
+        "common",
+        "scripting"
+      ],
+      "requires": []
+    },
+    {
+      "name": "ruleslanguage",
+      "prettyName": "Oracle Rules Language",
+      "categories": [
+        "enterprise"
+      ],
+      "requires": []
+    },
+    {
+      "name": "rust",
+      "prettyName": "Rust",
+      "categories": [
+        "common",
+        "system"
+      ],
+      "requires": []
+    },
+    {
+      "name": "sas",
+      "prettyName": "SAS",
+      "categories": [
+        "scientific"
+      ],
+      "requires": []
+    },
+    {
+      "name": "scala",
+      "prettyName": "Scala",
+      "categories": [
+        "functional"
+      ],
+      "requires": []
+    },
+    {
+      "name": "scheme",
+      "prettyName": "Scheme",
+      "categories": [
+        "lisp"
+      ],
+      "requires": []
+    },
+    {
+      "name": "scilab",
+      "prettyName": "Scilab",
+      "categories": [
+        "scientific"
+      ],
+      "requires": []
+    },
+    {
+      "name": "scss",
+      "prettyName": "SCSS",
+      "categories": [
+        "common",
+        "css",
+        "web"
+      ],
+      "requires": []
+    },
+    {
+      "name": "shell",
+      "prettyName": "Shell Session",
+      "categories": [
+        "common"
+      ],
+      "requires": [
+        "bash"
+      ]
+    },
+    {
+      "name": "smali",
+      "prettyName": "Smali",
+      "categories": [
+        "assembler"
+      ],
+      "requires": []
+    },
+    {
+      "name": "smalltalk",
+      "prettyName": "Smalltalk",
+      "categories": [
+        "system"
+      ],
+      "requires": []
+    },
+    {
+      "name": "sml",
+      "prettyName": "SML (Standard ML)",
+      "categories": [
+        "functional"
+      ],
+      "requires": []
+    },
+    {
+      "name": "sqf",
+      "prettyName": "SQF",
+      "categories": [
+        "scripting"
+      ],
+      "requires": []
+    },
+    {
+      "name": "sql",
+      "prettyName": "SQL",
+      "categories": [
+        "common",
+        "database"
+      ],
+      "requires": []
+    },
+    {
+      "name": "stan",
+      "prettyName": "Stan",
+      "categories": [
+        "scientific"
+      ],
+      "requires": []
+    },
+    {
+      "name": "stata",
+      "prettyName": "Stata",
+      "categories": [
+        "scientific"
+      ],
+      "requires": []
+    },
+    {
+      "name": "step21",
+      "prettyName": "STEP Part 21",
+      "categories": [
+        "syntax"
+      ],
+      "requires": []
+    },
+    {
+      "name": "stylus",
+      "prettyName": "Stylus",
+      "categories": [
+        "css",
+        "web"
+      ],
+      "requires": []
+    },
+    {
+      "name": "subunit",
+      "prettyName": "SubUnit",
+      "categories": [
+        "protocols"
+      ],
+      "requires": []
+    },
+    {
+      "name": "swift",
+      "prettyName": "Swift",
+      "categories": [
+        "common",
+        "system"
+      ],
+      "requires": []
+    },
+    {
+      "name": "taggerscript",
+      "prettyName": "Tagger Script",
+      "categories": [
+        "scripting"
+      ],
+      "requires": []
+    },
+    {
+      "name": "tap",
+      "prettyName": "Test Anything Protocol",
+      "categories": [],
+      "requires": [
+        "yaml"
+      ]
+    },
+    {
+      "name": "tcl",
+      "prettyName": "Tcl",
+      "categories": [
+        "scripting"
+      ],
+      "requires": []
+    },
+    {
+      "name": "thrift",
+      "prettyName": "Thrift",
+      "categories": [
+        "protocols"
+      ],
+      "requires": []
+    },
+    {
+      "name": "tp",
+      "prettyName": "TP",
+      "categories": [
+        "hardware"
+      ],
+      "requires": []
+    },
+    {
+      "name": "twig",
+      "prettyName": "Twig",
+      "categories": [
+        "template"
+      ],
+      "requires": [
+        "xml"
+      ]
+    },
+    {
+      "name": "typescript",
+      "prettyName": "TypeScript",
+      "categories": [
+        "common",
+        "scripting"
+      ],
+      "requires": []
+    },
+    {
+      "name": "vala",
+      "prettyName": "Vala",
+      "categories": [
+        "system"
+      ],
+      "requires": []
+    },
+    {
+      "name": "vbnet",
+      "prettyName": "Visual Basic .NET",
+      "categories": [
+        "common"
+      ],
+      "requires": []
+    },
+    {
+      "name": "vbscript",
+      "prettyName": "VBScript",
+      "categories": [
+        "scripting"
+      ],
+      "requires": []
+    },
+    {
+      "name": "vbscript-html",
+      "prettyName": "VBScript in HTML",
+      "categories": [
+        "scripting"
+      ],
+      "requires": [
+        "xml",
+        "vbscript"
+      ]
+    },
+    {
+      "name": "verilog",
+      "prettyName": "Verilog",
+      "categories": [
+        "hardware"
+      ],
+      "requires": []
+    },
+    {
+      "name": "vhdl",
+      "prettyName": "VHDL",
+      "categories": [
+        "hardware"
+      ],
+      "requires": []
+    },
+    {
+      "name": "vim",
+      "prettyName": "Vim Script",
+      "categories": [
+        "scripting"
+      ],
+      "requires": []
+    },
+    {
+      "name": "wasm",
+      "prettyName": "WebAssembly",
+      "categories": [
+        "web",
+        "common"
+      ],
+      "requires": []
+    },
+    {
+      "name": "wren",
+      "prettyName": "Wren",
+      "categories": [
+        "scripting"
+      ],
+      "requires": []
+    },
+    {
+      "name": "x86asm",
+      "prettyName": "Intel x86 Assembly",
+      "categories": [
+        "assembler"
+      ],
+      "requires": []
+    },
+    {
+      "name": "xl",
+      "prettyName": "XL",
+      "categories": [],
+      "requires": []
+    },
+    {
+      "name": "xml",
+      "prettyName": "HTML, XML",
+      "categories": [
+        "common",
+        "web"
+      ],
+      "requires": []
+    },
+    {
+      "name": "xquery",
+      "prettyName": "XQuery",
+      "categories": [
+        "functional"
+      ],
+      "requires": [
+        "xml"
+      ]
+    },
+    {
+      "name": "yaml",
+      "prettyName": "YAML",
+      "categories": [
+        "common",
+        "config"
+      ],
+      "requires": [
+        "ruby"
+      ]
+    },
+    {
+      "name": "zephir",
+      "prettyName": "Zephir",
+      "categories": [
+        "web"
+      ],
+      "requires": []
+    }
+  ]
+}
