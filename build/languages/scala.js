@@ -1,4 +1,4 @@
-/*! `scala` grammar for Highlight.js v12.0.0-beta.1 */
+/*! `scala` grammar for Highlight.js v12.0.0-beta.2 */
 var hljsGrammar = (function () {
   'use strict';
 
@@ -28,13 +28,14 @@ var hljsGrammar = (function () {
         }
       ]
     };
+    const ESCAPED_DOLLAR = { match: /\$\$/ };
 
     const STRING = {
-      className: 'string',
+      scope: 'string',
       variants: [
         {
           begin: '"""',
-          end: '"""'
+          end: /"""(?!")/
         },
         {
           begin: '"',
@@ -43,22 +44,21 @@ var hljsGrammar = (function () {
           contains: [ hljs.BACKSLASH_ESCAPE ]
         },
         {
+          begin: '[a-z]+"""',
+          end: /"""(?!")/,
+          contains: [ ESCAPED_DOLLAR, SUBST ]
+        },
+        {
           begin: '[a-z]+"',
           end: '"',
           illegal: '\\n',
           contains: [
             hljs.BACKSLASH_ESCAPE,
+            ESCAPED_DOLLAR,
             SUBST
           ]
-        },
-        {
-          className: 'string',
-          begin: '[a-z]+"""',
-          end: '"""',
-          contains: [ SUBST ],
         }
       ]
-
     };
 
     // unlike quoted code (`'{ ... }`, `'x`), a character has a closing quote

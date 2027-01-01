@@ -91,6 +91,17 @@
       ]
     },
     {
+      "name": "asp-vbscript",
+      "prettyName": "Classic ASP (VBScript)",
+      "categories": [
+        "scripting"
+      ],
+      "requires": [
+        "xml",
+        "vbscript"
+      ]
+    },
+    {
       "name": "aspectj",
       "prettyName": "AspectJ",
       "categories": [
@@ -166,7 +177,9 @@
     {
       "name": "brainfuck",
       "prettyName": "Brainfuck",
-      "categories": [],
+      "categories": [
+        "toy"
+      ],
       "requires": []
     },
     {
@@ -469,7 +482,9 @@
     {
       "name": "fix",
       "prettyName": "FIX",
-      "categories": [],
+      "categories": [
+        "protocols"
+      ],
       "requires": []
     },
     {
@@ -635,7 +650,10 @@
         "protocols",
         "web"
       ],
-      "requires": []
+      "requires": [
+        "json",
+        "xml"
+      ]
     },
     {
       "name": "hy",
@@ -1406,7 +1424,7 @@
       "name": "step21",
       "prettyName": "STEP Part 21",
       "categories": [
-        "syntax"
+        "common"
       ],
       "requires": []
     },
@@ -1518,17 +1536,6 @@
         "scripting"
       ],
       "requires": []
-    },
-    {
-      "name": "vbscript-html",
-      "prettyName": "VBScript in HTML",
-      "categories": [
-        "scripting"
-      ],
-      "requires": [
-        "xml",
-        "vbscript"
-      ]
     },
     {
       "name": "verilog",

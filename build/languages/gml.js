@@ -1,4 +1,4 @@
-/*! `gml` grammar for Highlight.js v12.0.0-beta.1 */
+/*! `gml` grammar for Highlight.js v12.0.0-beta.2 */
 var hljsGrammar = (function () {
   'use strict';
 
@@ -3723,7 +3723,7 @@ var hljsGrammar = (function () {
         SWITCH_CASE,
         {
           // Prevent keywords being taken by function calls.
-          beginKeywords: KEYWORDS.join(" ")
+          beginKeywords: KEYWORDS
         },
         DS_MAP_ACCESS,
         TERNARY,

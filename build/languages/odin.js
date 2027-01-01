@@ -1,4 +1,4 @@
-/*! `odin` grammar for Highlight.js v12.0.0-beta.1 */
+/*! `odin` grammar for Highlight.js v12.0.0-beta.2 */
 var hljsGrammar = (function () {
   'use strict';
 

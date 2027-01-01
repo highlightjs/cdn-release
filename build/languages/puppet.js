@@ -1,4 +1,4 @@
-/*! `puppet` grammar for Highlight.js v12.0.0-beta.1 */
+/*! `puppet` grammar for Highlight.js v12.0.0-beta.2 */
 var hljsGrammar = (function () {
   'use strict';
 
@@ -10,6 +10,7 @@ var hljsGrammar = (function () {
   */
 
   function puppet(hljs) {
+    const regex = hljs.regex;
     const PUPPET_KEYWORDS = {
       keyword:
       /* language keywords */
@@ -131,8 +132,14 @@ var hljsGrammar = (function () {
                   ]
                 },
                 {
-                  className: 'number',
-                  begin: '(\\b0[0-7_]+)|(\\b0x[0-9a-fA-F_]+)|(\\b[1-9][0-9_]*(\\.[0-9_]+)?)|[0_]\\b',
+                  scope: 'number',
+                  // octal, hexadecimal, decimal and a lone zero
+                  match: regex.either(
+                    /\b0[0-7_]+/,
+                    /\b0x[0-9a-fA-F_]+/,
+                    /\b[1-9][0-9_]*(\.[0-9_]+)?/,
+                    /\b0\b/
+                  )
                 },
                 VARIABLE
               ]

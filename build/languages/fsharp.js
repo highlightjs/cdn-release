@@ -1,4 +1,4 @@
-/*! `fsharp` grammar for Highlight.js v12.0.0-beta.1 */
+/*! `fsharp` grammar for Highlight.js v12.0.0-beta.2 */
 var hljsGrammar = (function () {
   'use strict';
 
@@ -481,8 +481,7 @@ var hljsGrammar = (function () {
       contains: [
         {
           match: /""/ // escaped "
-        },
-        hljs.BACKSLASH_ESCAPE
+        }
       ]
     };
     // """..."""
@@ -528,7 +527,6 @@ var hljsGrammar = (function () {
         {
           match: /""/
         },
-        hljs.BACKSLASH_ESCAPE,
         SUBST
       ]
     };

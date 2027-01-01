@@ -1,4 +1,4 @@
-/*! `less` grammar for Highlight.js v12.0.0-beta.1 */
+/*! `less` grammar for Highlight.js v12.0.0-beta.2 */
 var hljsGrammar = (function () {
   'use strict';
 
@@ -57,17 +57,20 @@ var hljsGrammar = (function () {
     'lvw', 'lvh', 'lvi', 'lvb',
     'dvw', 'dvh', 'dvi', 'dvb',
     'cqw', 'cqh', 'cqi', 'cqb',
-    'rem', 'dpi', 'kHz',
+    'rcap', 'cap',
+    'rem', 'rex', 'rch', 'ric', 'rlh',
+    'dpi', 'kHz',
     'deg', 'rad',
-    'em', 'ex', 'ch',
+    'em', 'ex', 'ch', 'ic', 'lh', 'fr',
     'vw', 'vh', 'vi', 'vb',
     'cm', 'mm', 'in', 'pt', 'pc', 'px',
     'Hz', 'ms',
-    '%', 's'
+    '%', 's', 'Q'
   ];
 
   const MODES = (hljs) => {
     const regex = hljs.regex;
+    const CSS_UNIT = regex.optional(regex.either(...CSS_LENGTH_UNITS));
 
     return {
       IMPORTANT: {
@@ -123,9 +126,16 @@ var hljsGrammar = (function () {
       },
       CSS_NUMBER_MODE: {
         scope: 'number',
-        begin: regex.concat(
-          hljs.NUMBER_RE,
-          regex.optional(regex.either(...CSS_LENGTH_UNITS))
+        begin: regex.either(
+          regex.concat(hljs.NUMBER_RE, CSS_UNIT),
+          // Numbers may drop the leading zero (`.5em`), but not right after a word
+          // character (`a.5`), in a Stylus range (`1..5`), or when a name goes on
+          // after the digits (`.5column`).
+          regex.concat(
+            /(?<![\w.])\.\d+(?:[eE][-+]?\d+)?/,
+            CSS_UNIT,
+            /(?!\d|-*[a-zA-Z_])/
+          )
         )
       },
       // Consume identifiers before CSS_NUMBER_MODE can split a digit after '-'.
@@ -1156,7 +1166,7 @@ var hljsGrammar = (function () {
     const AT_KEYWORDS = {
       $pattern: /[a-z-]+/,
       keyword: AT_MODIFIERS,
-      attribute: MEDIA_FEATURES.join(" ")
+      attribute: MEDIA_FEATURES
     };
 
     const PARENS_MODE = {
@@ -1173,7 +1183,7 @@ var hljsGrammar = (function () {
       hljs.C_BLOCK_COMMENT_MODE,
       STRING_MODE("'"),
       STRING_MODE('"'),
-      modes.CSS_NUMBER_MODE, // fixme: it does not include dot for numbers like .5em :(
+      modes.CSS_NUMBER_MODE,
       modes.URL_FUNCTION,
       modes.UNICODE_RANGE,
       modes.HEXCOLOR,

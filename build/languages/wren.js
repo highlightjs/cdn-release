@@ -1,4 +1,4 @@
-/*! `wren` grammar for Highlight.js v12.0.0-beta.1 */
+/*! `wren` grammar for Highlight.js v12.0.0-beta.2 */
 var hljsGrammar = (function () {
   'use strict';
 
@@ -212,11 +212,11 @@ var hljsGrammar = (function () {
     const VARIABLE = {
       match: regex.concat(
         "\\b(?!", // guard
-        ALL_KWS.join("|"),
+        regex.either(...ALL_KWS),
         "\\b)",
         /[a-zA-Z_]\w*(?:[?!]|\b)/
       ),
-      className: "variable"
+      scope: "variable"
     };
 
     // TODO: reconsider this in the future

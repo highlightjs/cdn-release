@@ -1,4 +1,4 @@
-/*! `graphql` grammar for Highlight.js v12.0.0-beta.1 */
+/*! `graphql` grammar for Highlight.js v12.0.0-beta.2 */
 var hljsGrammar = (function () {
   'use strict';
 
@@ -70,9 +70,7 @@ var hljsGrammar = (function () {
         },
         {
           scope: "variable",
-          begin: /\$/,
-          end: /\W/,
-          excludeEnd: true,
+          match: regex.concat(/\$/, GQL_NAME),
         },
         {
           scope: "meta.annotation",

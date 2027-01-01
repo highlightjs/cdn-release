@@ -1,4 +1,4 @@
-/*! `csharp` grammar for Highlight.js v12.0.0-beta.1 */
+/*! `csharp` grammar for Highlight.js v12.0.0-beta.2 */
 var hljsGrammar = (function () {
   'use strict';
 
@@ -431,7 +431,7 @@ var hljsGrammar = (function () {
           contains: [
             // prevents these from being highlighted `title`
             {
-              beginKeywords: FUNCTION_MODIFIERS.join(" "),
+              beginKeywords: FUNCTION_MODIFIERS,
             },
             {
               begin: hljs.IDENT_RE + '\\s*(<[^<>=]+>\\s*)?\\(',

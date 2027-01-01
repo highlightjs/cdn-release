@@ -1,4 +1,4 @@
-/*! `php` grammar for Highlight.js v12.0.0-beta.1 */
+/*! `php` grammar for Highlight.js v12.0.0-beta.2 */
 var hljsGrammar = (function () {
   'use strict';
 
@@ -436,7 +436,7 @@ var hljsGrammar = (function () {
       match: [
         /\b/,
         // to prevent keywords from being confused as the function title
-        regex.concat("(?!fn\\b|function\\b|", normalizeKeywords(KWS).join("\\b|"), "|", normalizeKeywords(BUILT_INS).join("\\b|"), "\\b)"),
+        regex.concat("(?!fn\\b|function\\b|", normalizeKeywords(KWS).join("\\b|"), "\\b|", normalizeKeywords(BUILT_INS).join("\\b|"), "\\b)"),
         IDENT_RE,
         regex.concat(WHITESPACE, "*"),
         regex.lookahead(/(?=\()/)

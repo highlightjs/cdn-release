@@ -1,4 +1,4 @@
-/*! `twig` grammar for Highlight.js v12.0.0-beta.1 */
+/*! `twig` grammar for Highlight.js v12.0.0-beta.2 */
 var hljsGrammar = (function () {
   'use strict';
 
@@ -190,7 +190,7 @@ var hljsGrammar = (function () {
 
 
     const FUNCTIONS = {
-      beginKeywords: FUNCTION_NAMES.join(" "),
+      beginKeywords: FUNCTION_NAMES,
       keywords: { name: FUNCTION_NAMES },
       contains: [ PARAMS ]
     };

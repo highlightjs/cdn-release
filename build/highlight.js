@@ -1,4 +1,4 @@
-/*! Highlight.js v12.0.0-beta.1 | BSD-3-Clause | highlightjs.org */
+/*! Highlight.js v12.0.0-beta.2 | BSD-3-Clause | highlightjs.org */
 // Core only — register languages from ./languages/*.js
 /** @typedef {import('highlight.js').CallbackResponse} CallbackResponse */
 /** @typedef {import('highlight.js').CompiledMode} CompiledMode */
@@ -450,13 +450,16 @@ function countMatchGroups(re) {
 }
 
 /**
- * Does lexeme start with a regular expression match at the beginning
- * @param {RegExp} re
- * @param {string} lexeme
+ * Recheck a mode end at this exact position, keeping the prefix visible
+ * to lookbehinds, line anchors and word boundaries.
+ * @param {RegExp | undefined} re A sticky end pattern
+ * @param {string} input
+ * @param {number} index
  */
-function startsWith(re, lexeme) {
-  const match = re && re.exec(lexeme);
-  return match && match.index === 0;
+function execAt(re, input, index) {
+  if (!re) return null;
+  re.lastIndex = index;
+  return re.exec(input);
 }
 
 // BACKREF_RE matches an open parenthesis or backreference. To avoid an
@@ -740,9 +743,14 @@ function beginKeywords(mode, parent) {
   // or whitespace - this does no harm in any case since our keyword engine
   // doesn't allow spaces in keywords anyways and we still check for the boundary
   // first
-  mode.begin = '\\b(' + mode.beginKeywords.split(' ').join('|') + ')(?!\\.)(?=\\b|\\s)';
+  // `beginKeywords` accepts a space-separated string or an array of
+  // keywords (array form only; a keywords hash is not supported here).
+  const keywordList = Array.isArray(mode.beginKeywords)
+    ? mode.beginKeywords
+    : mode.beginKeywords.split(' ');
+  mode.begin = '\\b(' + keywordList.join('|') + ')(?!\\.)(?=\\b|\\s)';
   mode.__beforeBegin = skipIfHasPrecedingDot;
-  mode.keywords = mode.keywords || mode.beginKeywords;
+  mode.keywords = mode.keywords || keywordList;
   delete mode.beginKeywords;
 }
 
@@ -1010,15 +1018,15 @@ function compileLanguage(language) {
    * Builds a regex with the case sensitivity of the current language
    *
    * @param {RegExp | string} value
-   * @param {boolean} [global]
+   * @param {"" | "g" | "y"} [flag]
    */
-  function langRe(value, global) {
+  function langRe(value, flag = "") {
     return new RegExp(
       source(value),
       'm'
       + (language.case_insensitive ? 'i' : '')
       + (language.unicodeRegex ? 'u' : '')
-      + (global ? 'g' : '')
+      + flag
     );
   }
 
@@ -1060,7 +1068,7 @@ function compileLanguage(language) {
         this.exec = () => null;
       }
       const terminators = this.regexes.map(el => el[1]);
-      this.matcherRe = langRe(_rewriteBackreferences(terminators, { joinWith: '|' }), true);
+      this.matcherRe = langRe(_rewriteBackreferences(terminators, { joinWith: '|' }), "g");
       this.lastIndex = 0;
     }
 
@@ -1310,13 +1318,13 @@ function compileLanguage(language) {
       mode.keywords = compileKeywords(mode.keywords, language.case_insensitive);
     }
 
-    cmode.keywordPatternRe = langRe(keywordPattern, true);
+    cmode.keywordPatternRe = langRe(keywordPattern, "g");
 
     if (parent) {
       if (!mode.begin) mode.begin = /\B|\b/;
       cmode.beginRe = langRe(cmode.begin);
       if (!mode.end && !mode.endsWithParent) mode.end = /\B|\b/;
-      if (mode.end) cmode.endRe = langRe(cmode.end);
+      if (mode.end) cmode.endRe = langRe(cmode.end, "y");
       cmode.terminatorEnd = source(cmode.end) || '';
       if (mode.endsWithParent && parent.terminatorEnd) {
         cmode.terminatorEnd += (mode.end ? '|' : '') + parent.terminatorEnd;
@@ -1419,7 +1427,7 @@ function expandOrCloneMode(mode) {
   return mode;
 }
 
-var version = "12.0.0-beta.1";
+var version = "12.0.0-beta.2";
 
 class HTMLInjectionError extends Error {
   constructor(reason, html) {
@@ -1450,6 +1458,7 @@ const GRAMMAR_ALIASES = {
   "as": "actionscript",
   "asc": "angelscript",
   "asciidoc": "asciidoc",
+  "asp-vbscript": "asp-vbscript",
   "aspectj": "aspectj",
   "atom": "xml",
   "autohotkey": "autohotkey",
@@ -1782,7 +1791,7 @@ const GRAMMAR_ALIASES = {
   "vbnet": "vbnet",
   "vbs": "vbscript",
   "vbscript": "vbscript",
-  "vbscript-html": "vbscript-html",
+  "vbscript-html": "asp-vbscript",
   "verilog": "verilog",
   "vhdl": "vhdl",
   "vim": "vim",
@@ -2109,9 +2118,11 @@ const HighlightJS = function() {
    * @param {string} languageName - the language to use for highlighting
    * @param {string} codeToHighlight - the code to highlight
     * @param {CompiledMode[]?} [continuation] - mode stack to resume, if any
+    * @param {Record<string, any>} [inheritedContext] - `_priv_context` from
+    *   the enclosing parse, inherited by sub-language parses
     * @returns {HighlightResult} - result of the highlight operation
    */
-  function _highlight(languageName, codeToHighlight, continuation) {
+  function _highlight(languageName, codeToHighlight, continuation, inheritedContext) {
     function processKeywords() {
       if (!top.keywords) {
         emitter.addText(modeBuffer);
@@ -2143,15 +2154,32 @@ const HighlightJS = function() {
       emitter.addText(buf);
     }
 
+    /** @param {CompiledMode} mode */
+    function subLanguageOf(mode) {
+      // v12 has no language detection: an array subLanguage is accepted for
+      // compatibility and its first entry is used, exactly like a string.
+      return Array.isArray(mode.subLanguage) ? mode.subLanguage[0] : mode.subLanguage;
+    }
+
+    /** @param {string} subLanguage */
+    function continuationMapForCurrentMode(subLanguage) {
+      const index = modeStack.length - 1;
+      const existing = continuationMapStack[index];
+      if (existing) return existing;
+
+      // Sibling blocks share by language. A nested block of the same
+      // language starts fresh and keeps its own state across buffer flushes.
+      const hasSameSublanguageAncestor = modeStack.slice(0, index)
+        .some((mode) => subLanguageOf(mode) === subLanguage);
+      const continuations = hasSameSublanguageAncestor ? {} : sharedContinuationMap;
+      continuationMapStack[index] = continuations;
+      return continuations;
+    }
+
     function processSubLanguage() {
       if (modeBuffer === "") return;
 
-      // v12 has no language detection: an array subLanguage is accepted for
-      // compatibility and its first entry is used, exactly like a string.
-      const subLanguage = Array.isArray(top.subLanguage)
-        ? top.subLanguage[0]
-        : top.subLanguage;
-
+      const subLanguage = subLanguageOf(top);
       if (!subLanguage || !languages[subLanguage]) {
         // Unknown or missing language — plain text, the same fallback the
         // string path has always had.
@@ -2159,7 +2187,8 @@ const HighlightJS = function() {
         return;
       }
 
-      const result = _highlight(subLanguage, modeBuffer, continuations[subLanguage]);
+      const continuations = continuationMapForCurrentMode(subLanguage);
+      const result = _highlight(subLanguage, modeBuffer, continuations[subLanguage], _priv_context);
       continuations[subLanguage] = /** @type {CompiledMode[]} */ (result._top);
       emitter.__addSublanguage(result._emitter, result.language);
     }
@@ -2228,38 +2257,39 @@ const HighlightJS = function() {
       }
 
       modeStack.push(mode);
+      continuationMapStack.push(null);
       top = mode;
       return top;
     }
 
     /**
      * @param {number} stackIndex - index in modeStack of the mode to potentially end
-     * @param {RegExpMatchArray} match - the latest match
-     * @param {string} matchPlusRemainder - match plus remainder of content
-     * @returns {number | null} - stack index of mode to close through, or null to continue
+     * @param {RegExpMatchArray & { type?: MatchType, position?: number }} match - the scanner match
+     * @returns {{index: number, match: RegExpMatchArray} | null} - the mode whose
+     *   end matched, together with that mode's own match. The scanner match
+     *   can cover different text (e.g. a shorter child end), so end handling
+     *   must use the accepted mode's match, not the scanner's.
      */
-    function endOfMode(stackIndex, match, matchPlusRemainder) {
+    function endOfMode(stackIndex, match) {
       const mode = modeStack[stackIndex];
-      let matched = startsWith(mode.endRe, matchPlusRemainder);
+      const ownMatch = execAt(mode.endRe, codeToHighlight, match.index);
 
-      if (matched) {
-        if (mode["on:end"]) {
-          const resp = new Response(mode);
-          mode["on:end"](match, resp);
-          if (resp.isMatchIgnored) matched = false;
-        }
+      if (ownMatch) {
+        if (!mode["on:end"]) return { index: stackIndex, match: ownMatch };
 
-        if (matched) {
-          while (modeStack[stackIndex].endsParent && stackIndex > 0) {
-            stackIndex--;
-          }
-          return stackIndex;
-        }
+        // In a combined terminator the child's groups precede the parent's.
+        // An inherited end needs the captures from its own expression.
+        const endMatch = stackIndex === modeStack.length - 1
+          ? match
+          : Object.assign(ownMatch, { type: match.type, position: match.position, _priv_context: match._priv_context });
+        const resp = new Response(mode);
+        mode["on:end"](endMatch, resp);
+        if (!resp.isMatchIgnored) return { index: stackIndex, match: endMatch };
       }
       // even if on:end fires an `ignore` it's still possible
       // that we might trigger the end node because of a parent mode
       if (mode.endsWithParent && stackIndex > 0) {
-        return endOfMode(stackIndex - 1, match, matchPlusRemainder);
+        return endOfMode(stackIndex - 1, match);
       }
       return null;
     }
@@ -2323,18 +2353,23 @@ const HighlightJS = function() {
      * @param {RegExpMatchArray} match - the current match
      */
     function doEndMatch(match) {
+      const accepted = endOfMode(modeStack.length - 1, match);
+      if (accepted === null) { return NO_MATCH; }
+      const matchedIndex = accepted.index;
+      match = accepted.match;
       const lexeme = match[0];
-      const matchPlusRemainder = codeToHighlight.substring(match.index);
 
-      const endIndex = endOfMode(modeStack.length - 1, match, matchPlusRemainder);
-      if (endIndex === null) { return NO_MATCH; }
-
+      // endsParent changes how far we pop, not which end matched.
+      let endIndex = matchedIndex;
+      while (modeStack[endIndex].endsParent && endIndex > 0) {
+        endIndex--;
+      }
       const endMode = modeStack[endIndex];
       const origin = top;
       if (top.endScope && top.endScope._wrap) {
         processBuffer();
         emitKeyword(lexeme, top.endScope._wrap);
-      } else if (top.endScope && top.endScope._multi) {
+      } else if (top.endScope && top.endScope._multi && matchedIndex === modeStack.length - 1) {
         processBuffer();
         emitMultiClass(top.endScope, match);
       } else if (origin.skip) {
@@ -2354,6 +2389,7 @@ const HighlightJS = function() {
           emitter.closeNode();
         }
         modeStack.pop();
+        continuationMapStack.pop();
         top = modeStack[modeStack.length - 1];
       }
       if (endMode.starts) {
@@ -2382,6 +2418,7 @@ const HighlightJS = function() {
      * @param {EnhancedMatch} [match] - the match itself
      */
     function processLexeme(textBeforeMatch, match) {
+      if (match) match._priv_context = _priv_context;
       const lexeme = match && match[0];
 
       // add non-matched text to the current mode buffer
@@ -2460,13 +2497,20 @@ const HighlightJS = function() {
     }
 
     const md = compileLanguage(language);
+    // EXPERIMENTAL MVP: one `_priv_context` per top-level parse, shared
+    // with callbacks via the Match object (`match._priv_context`) and
+    // inherited by sub-language parses. See #4634.
+    const _priv_context = inheritedContext || {};
     let result = '';
     /** @type {CompiledMode[]} */
     const modeStack = continuation ? continuation.slice() : [md];
     /** @type {CompiledMode} */
     let top = modeStack[modeStack.length - 1];
-    /** @type Record<string,CompiledMode[]> */
-    const continuations = {}; // keep continuations for sub-languages
+    /** @type {Record<string, CompiledMode[]>} */
+    const sharedContinuationMap = {};
+    // Each mode caches its choice of shared or private map on first use.
+    /** @type {(Record<string, CompiledMode[]> | null)[]} */
+    const continuationMapStack = modeStack.map(() => null);
     const emitter = new options.__emitter(options);
     processContinuations();
     let modeBuffer = '';
@@ -2544,7 +2588,12 @@ const HighlightJS = function() {
     const language = (currentLang && aliases[currentLang]) || resultLang;
 
     element.classList.add("hljs");
-    element.classList.add(`language-${language}`);
+    const langName = language || resultLang;
+    if (langName) {
+      element.classList.add(`language-${langName}`);
+    } else {
+      element.classList.add("language-plaintext");
+    }
   }
 
   /**
@@ -2822,6 +2871,24 @@ const HighlightJS = function() {
 
   // merge all the modes/regexes into our main object
   Object.assign(hljs, MODES);
+
+  // New namespace API introduced in v12.x for cleaner organization
+  // Old constants remain available during transition period
+  hljs.modes = {
+    get COMMENT() { return hljs.COMMENT; },
+    get NUMBER() { return hljs.NUMBER_MODE; },
+    get SINGLE_QUOTED_STRING() { return hljs.APOS_STRING_MODE; },
+    get DOUBLE_QUOTED_STRING() { return hljs.QUOTE_STRING_MODE; },
+    get BACKSLASH_ESCAPE() { return hljs.BACKSLASH_ESCAPE; },
+    get C_LINE_COMMENT() { return hljs.C_LINE_COMMENT_MODE; },
+    get C_BLOCK_COMMENT() { return hljs.C_BLOCK_COMMENT_MODE; },
+    get HASH_COMMENT() { return hljs.HASH_COMMENT_MODE; },
+    get TITLE() { return hljs.TITLE_MODE; },
+    get UNDERSCORE_TITLE() { return hljs.UNDERSCORE_TITLE_MODE; },
+    get METHOD_GUARD() { return hljs.METHOD_GUARD; },
+    get REGEXP() { return hljs.REGEXP_MODE; },
+    get C_NUMBER() { return hljs.C_NUMBER_MODE; }
+  };
 
   return hljs;
 };

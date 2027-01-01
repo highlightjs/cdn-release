@@ -1,4 +1,4 @@
-/*! `ini` grammar for Highlight.js v12.0.0-beta.1 */
+/*! `ini` grammar for Highlight.js v12.0.0-beta.2 */
 var hljsGrammar = (function () {
   'use strict';
 
@@ -47,24 +47,28 @@ var hljsGrammar = (function () {
       ]
     };
     const LITERALS = {
-      className: 'literal',
-      begin: /\bon|off|true|false|yes|no\b/
+      scope: 'literal',
+      begin: /\b(?:on|off|true|false|yes|no)\b/
     };
+    // TOML literal strings ('...') have no escapes, so `'C:\dir\'` ends at the
+    // last quote. Up to two quotes may sit right before a multi-line closing
+    // delimiter (`""""` is a quote followed by the delimiter).
     const STRINGS = {
-      className: "string",
-      contains: [ hljs.BACKSLASH_ESCAPE ],
+      scope: "string",
       variants: [
         {
           begin: "'''",
-          end: "'''",
+          end: /'{3,5}/
         },
         {
           begin: '"""',
-          end: '"""',
+          end: /"{3,5}/,
+          contains: [ hljs.BACKSLASH_ESCAPE ]
         },
         {
           begin: '"',
-          end: '"'
+          end: '"',
+          contains: [ hljs.BACKSLASH_ESCAPE ]
         },
         {
           begin: "'",

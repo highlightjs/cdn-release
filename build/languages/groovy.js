@@ -1,4 +1,4 @@
-/*! `groovy` grammar for Highlight.js v12.0.0-beta.1 */
+/*! `groovy` grammar for Highlight.js v12.0.0-beta.2 */
 var hljsGrammar = (function () {
   'use strict';
 
@@ -165,15 +165,16 @@ var hljsGrammar = (function () {
       "instanceof",
       "var"
     ];
+    const ALL_KEYWORDS = {
+      "variable.language": 'this super',
+      literal: 'true false null',
+      type: TYPES,
+      keyword: KEYWORDS
+    };
 
     return {
       name: 'Groovy',
-      keywords: {
-        "variable.language": 'this super',
-        literal: 'true false null',
-        type: TYPES,
-        keyword: KEYWORDS
-      },
+      keywords: ALL_KEYWORDS,
       contains: [
         hljs.SHEBANG({
           binary: "groovy",
@@ -195,8 +196,20 @@ var hljsGrammar = (function () {
         {
           // catch middle element of the ternary operator
           // to avoid highlight it as a label, named parameter, or map key
-          begin: /\?/,
+          // (`a?.b`, `a?[0]`, `a ?= b`, `List<?>` and `Map<String, ?>` are not ternaries)
+          begin: regex.concat(
+            /\?/,
+            // Not a generic wildcard: List<?> / Map<String, ?>
+            /(?<![<,]\s*\?)/,
+            // Not safe navigation: a?.b
+            /(?!\.)/,
+            // Not safe indexing: a?[0]
+            /(?!\[)/,
+            // Not Elvis assignment: a ?= b
+            /(?!=)/
+          ),
           end: /:/,
+          keywords: ALL_KEYWORDS,
           contains: [
             COMMENT,
             STRING,

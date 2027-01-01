@@ -1,4 +1,4 @@
-/*! `plaintext` grammar for Highlight.js v12.0.0-beta.1 */
+/*! `plaintext` grammar for Highlight.js v12.0.0-beta.2 */
 var hljsGrammar = (function () {
   'use strict';
 
@@ -9,12 +9,12 @@ var hljsGrammar = (function () {
   Category: common
   */
 
-  function plaintext(hljs) {
+  function plaintext() {
     return {
-      name: 'Plain text',
+      name: "Plain text",
       aliases: [
-        'text',
-        'txt'
+        "text",
+        "txt"
       ]
     };
   }

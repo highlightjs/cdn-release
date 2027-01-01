@@ -1,4 +1,4 @@
-/*! `nix` grammar for Highlight.js v12.0.0-beta.1 */
+/*! `nix` grammar for Highlight.js v12.0.0-beta.2 */
 var hljsGrammar = (function () {
   'use strict';
 
@@ -260,15 +260,15 @@ var hljsGrammar = (function () {
     };
 
     const ATTRS = {
-      beforeMatch: /(^|\{|;)\s*/,
-      begin: new RegExp(`${IDENTIFIER_REGEX}(\\.${IDENTIFIER_REGEX})*\\s*=(?!=)`),
-      returnBegin: true,
-      contains: [
-        {
-          scope: 'attr',
-          match: new RegExp(`${IDENTIFIER_REGEX}(\\.${IDENTIFIER_REGEX})*(?=\\s*=)`),
-        }
+      match: [
+        /(?:^|[;{])\s*/,
+        regex.concat(
+          IDENTIFIER_REGEX,
+          regex.anyNumberOfTimes(regex.concat(/\./, IDENTIFIER_REGEX)),
+          regex.lookahead(/\s*=(?!=)/)
+        )
       ],
+      scope: { 2: 'attr' },
     };
 
     const NORMAL_ESCAPED_DOLLAR = {
@@ -334,12 +334,12 @@ var hljsGrammar = (function () {
           subLanguage: 'markdown',
         }
       ),
+      ATTRS,
       BUILTINS,
       STRING,
       LOOKUP_PATH,
       PATH,
       FUNCTION_PARAMS,
-      ATTRS,
       MINUS_OPERATOR,
       OPERATOR,
     ];

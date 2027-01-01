@@ -1,26 +1,51 @@
-/*! `parser3` grammar for Highlight.js v12.0.0-beta.1 */
+/*! `parser3` grammar for Highlight.js v12.0.0-beta.2 */
 var hljsGrammar = (function () {
   'use strict';
 
   /*
   Language: Parser3
   Requires: xml.js
-  Author: Oleg Volchkov <oleg@volchkov.net>
   Website: https://www.parser.ru/en/
   Category: template
   */
 
+  /** @type LanguageFn */
   function parser3(hljs) {
     const CURLY_SUBCOMMENT = hljs.COMMENT(
       /\{/,
       /\}/,
-      { contains: [ 'self' ] }
+      { contains: [ "self" ] }
     );
+
+    // A tag definition, e.g. `@create[aParam1;aParam2]`.
+    const TAG = {
+      scope: "title",
+      match: /@[\w\-]+\[[\w^;\-]*\](?:\[[\w^;\-]*\])?(?:.*)/
+    };
+
+    // A variable reference, e.g. `$i` or `${value}`.
+    const VARIABLE = {
+      scope: "variable",
+      match: /\$\{?[\w\-.:]+\}?/
+    };
+
+    // A directive, e.g. `^connect`.
+    const KEYWORD = {
+      scope: "keyword",
+      match: /\^[\w\-.:]+/
+    };
+
+    // A hexadecimal number, e.g. `^#1F`.
+    const HEX_NUMBER = {
+      scope: "number",
+      match: /\^#[0-9a-fA-F]+/
+    };
+
     return {
-      name: 'Parser3',
-      subLanguage: 'xml',
+      name: "Parser3",
+      subLanguage: "xml",
       contains: [
-        hljs.COMMENT('^#', '$'),
+        hljs.COMMENT(/^#/, /$/),
         hljs.COMMENT(
           /\^rem\{/,
           /\}/,
@@ -29,26 +54,14 @@ var hljsGrammar = (function () {
           }
         ),
         {
-          scope: 'meta.preprocessor',
-          begin: '^@(?:BASE|USE|CLASS|OPTIONS)$',
+          scope: "meta.preprocessor",
+          begin: /^@(?:BASE|USE|CLASS|OPTIONS)$/
         },
-        {
-          className: 'title',
-          begin: '@[\\w\\-]+\\[[\\w^;\\-]*\\](?:\\[[\\w^;\\-]*\\])?(?:.*)$'
-        },
-        {
-          className: 'variable',
-          begin: /\$\{?[\w\-.:]+\}?/
-        },
-        {
-          className: 'keyword',
-          begin: /\^[\w\-.:]+/
-        },
-        {
-          className: 'number',
-          begin: '\\^#[0-9a-fA-F]+'
-        },
-        hljs.C_NUMBER_MODE
+        TAG,
+        VARIABLE,
+        KEYWORD,
+        HEX_NUMBER,
+        hljs.modes.C_NUMBER
       ]
     };
   }

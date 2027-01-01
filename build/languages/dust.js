@@ -1,11 +1,10 @@
-/*! `dust` grammar for Highlight.js v12.0.0-beta.1 */
+/*! `dust` grammar for Highlight.js v12.0.0-beta.2 */
 var hljsGrammar = (function () {
   'use strict';
 
   /*
   Language: Dust
   Requires: xml.js
-  Author: Michael Allen <michael.allen@benefitfocus.com>
   Description: Matcher for dust.js templates.
   Website: https://www.dustjs.com
   Category: template
@@ -13,36 +12,54 @@ var hljsGrammar = (function () {
 
   /** @type LanguageFn */
   function dust(hljs) {
-    const EXPRESSION_KEYWORDS = 'if eq ne lt lte gt gte select default math sep';
-    return {
-      name: 'Dust',
-      aliases: [ 'dst' ],
-      case_insensitive: true,
-      subLanguage: 'xml',
+    const EXPRESSION_KEYWORDS = [
+      "if",
+      "eq",
+      "ne",
+      "lt",
+      "lte",
+      "gt",
+      "gte",
+      "select",
+      "default",
+      "math",
+      "sep"
+    ];
+
+    // A block section, e.g. `{#users}` ... `{/users}`. The section name is
+    // scoped as `name` and may contain a quoted string.
+    const TEMPLATE_TAG = {
+      scope: "template-tag",
+      begin: /\{[#\/]/,
+      end: /\}/,
       contains: [
         {
-          className: 'template-tag',
-          begin: /\{[#\/]/,
-          end: /\}/,
-          illegal: /;/,
-          contains: [
-            {
-              className: 'name',
-              begin: /[a-zA-Z\.-]+/,
-              starts: {
-                endsWithParent: true,
-                contains: [ hljs.QUOTE_STRING_MODE ]
-              }
-            }
-          ]
-        },
-        {
-          className: 'template-variable',
-          begin: /\{/,
-          end: /\}/,
-          illegal: /;/,
-          keywords: EXPRESSION_KEYWORDS
+          scope: "name",
+          begin: /[a-zA-Z\.-]+/,
+          starts: {
+            endsWithParent: true,
+            contains: [ hljs.modes.DOUBLE_QUOTED_STRING ]
+          }
         }
+      ]
+    };
+
+    // A variable or helper expression, e.g. `{firstName}` or `{~n}`.
+    const TEMPLATE_VARIABLE = {
+      scope: "template-variable",
+      begin: /\{/,
+      end: /\}/,
+      keywords: EXPRESSION_KEYWORDS
+    };
+
+    return {
+      name: "Dust",
+      aliases: [ "dst" ],
+      case_insensitive: true,
+      subLanguage: "xml",
+      contains: [
+        TEMPLATE_TAG,
+        TEMPLATE_VARIABLE
       ]
     };
   }

@@ -1,4 +1,4 @@
-/*! `haskell` grammar for Highlight.js v12.0.0-beta.1 */
+/*! `haskell` grammar for Highlight.js v12.0.0-beta.2 */
 var hljsGrammar = (function () {
   'use strict';
 
@@ -124,9 +124,12 @@ var hljsGrammar = (function () {
         },
         {
           begin: '^(\\s*)?(class|instance)\\b',
-          end: 'where',
+          // The `where` is optional. Without it, the declaration ends at an empty
+          // line or at the next line that isn't indented.
+          end: /\bwhere\b|^(?=\S|$)/,
           keywords: 'class family instance where',
           contains: [
+            PRAGMA,
             CONSTRUCTOR,
             LIST,
             COMMENT

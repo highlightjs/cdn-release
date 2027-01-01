@@ -1,10 +1,9 @@
-/*! `clean` grammar for Highlight.js v12.0.0-beta.1 */
+/*! `clean` grammar for Highlight.js v12.0.0-beta.2 */
 var hljsGrammar = (function () {
   'use strict';
 
   /*
   Language: Clean
-  Author: Camil Staps <info@camilstaps.nl>
   Category: functional
   Website: http://clean.cs.ru.nl
   */
@@ -12,56 +11,62 @@ var hljsGrammar = (function () {
   /** @type LanguageFn */
   function clean(hljs) {
     const KEYWORDS = [
-      "if",
-      "let",
-      "in",
-      "with",
-      "where",
-      "case",
-      "of",
-      "class",
-      "instance",
-      "otherwise",
-      "implementation",
-      "definition",
-      "system",
-      "module",
-      "from",
-      "import",
-      "qualified",
       "as",
-      "special",
-      "code",
-      "inline",
-      "foreign",
-      "export",
+      "case",
       "ccall",
-      "stdcall",
-      "generic",
+      "class",
+      "code",
+      "definition",
       "derive",
+      "export",
+      "foreign",
+      "from",
+      "generic",
+      "if",
+      "implementation",
+      "import",
+      "in",
       "infix",
       "infixl",
-      "infixr"
+      "infixr",
+      "inline",
+      "instance",
+      "let",
+      "module",
+      "of",
+      "otherwise",
+      "qualified",
+      "special",
+      "stdcall",
+      "system",
+      "where",
+      "with"
     ];
     return {
-      name: 'Clean',
+      name: "Clean",
       aliases: [
-        'icl',
-        'dcl'
+        "icl",
+        "dcl"
       ],
       keywords: {
         keyword: KEYWORDS,
-        built_in:
-          'Int Real Char Bool',
-        literal:
-          'True False'
+        built_in: [
+          "Bool",
+          "Char",
+          "Int",
+          "Real"
+        ],
+        literal: [
+          "False",
+          "True"
+        ]
       },
       contains: [
-        hljs.C_LINE_COMMENT_MODE,
-        hljs.C_BLOCK_COMMENT_MODE,
-        hljs.APOS_STRING_MODE,
-        hljs.QUOTE_STRING_MODE,
-        hljs.C_NUMBER_MODE
+        hljs.modes.C_LINE_COMMENT,
+        hljs.modes.C_BLOCK_COMMENT,
+        hljs.modes.SINGLE_QUOTED_STRING,
+        hljs.modes.DOUBLE_QUOTED_STRING,
+        hljs.modes.C_NUMBER
       ]
     };
   }

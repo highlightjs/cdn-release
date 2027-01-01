@@ -1,4 +1,4 @@
-/*! `julia-repl` grammar for Highlight.js v12.0.0-beta.1 */
+/*! `julia-repl` grammar for Highlight.js v12.0.0-beta.2 */
 var hljsGrammar = (function () {
   'use strict';
 
@@ -27,27 +27,28 @@ var hljsGrammar = (function () {
   also prints out six spaces, but such cases should be rare.
   */
 
-  function juliaRepl(hljs) {
+  const JULIA_INPUT = {
+    // Stop at the first new line that does not start with at least six spaces.
+    end: /^(?![ ]{6})/,
+    subLanguage: "julia"
+  };
+
+  const PROMPT = {
+    scope: "meta.prompt",
+    match: /^julia>/,
+    starts: JULIA_INPUT
+  };
+
+  function juliaRepl() {
     return {
-      name: 'Julia REPL',
-      contains: [
-        {
-          className: 'meta.prompt',
-          begin: /^julia>/,
-          starts: {
-            // end the highlighting if we are on a new line and the line does not have at
-            // least six spaces in the beginning
-            end: /^(?![ ]{6})/,
-            subLanguage: 'julia'
-          },
-        },
-      ],
+      name: "Julia REPL",
+      contains: [PROMPT],
       // jldoctest Markdown blocks are used in the Julia manual and package docs indicate
       // code snippets that should be verified when the documentation is built. They can be
       // either REPL-like or script-like, but are usually REPL-like and therefore we apply
       // julia-repl highlighting to them. More information can be found in Documenter's
       // manual: https://juliadocs.github.io/Documenter.jl/latest/man/doctests.html
-      aliases: [ 'jldoctest' ],
+      aliases: ["jldoctest"]
     };
   }
 

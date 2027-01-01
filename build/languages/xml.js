@@ -1,4 +1,4 @@
-/*! `xml` grammar for Highlight.js v12.0.0-beta.1 */
+/*! `xml` grammar for Highlight.js v12.0.0-beta.2 */
 var hljsGrammar = (function () {
   'use strict';
 
@@ -25,6 +25,12 @@ var hljsGrammar = (function () {
       className: 'symbol',
       begin: /&[a-z][a-z0-9]*;|&#[0-9]+;|&#x[a-f0-9]+;/
     };
+    // HTML5 also ends comments at `--!>` (the comment-end-bang state, kept
+    // for legacy compatibility); this grammar serves html, so accept both.
+    const XML_COMMENT = hljs.COMMENT(
+      /<!--/,
+      /--!?>/
+    );
     const XML_META_KEYWORDS = {
       begin: /\s/,
       contains: [
@@ -105,6 +111,12 @@ var hljsGrammar = (function () {
               contains: [
                 {
                   scope: 'meta.processing',
+                  begin: /<\?/,
+                  end: /\?>/
+                },
+                XML_COMMENT,
+                {
+                  scope: 'meta.processing',
                   begin: /<![a-z]/,
                   end: />/,
                   contains: [
@@ -118,12 +130,7 @@ var hljsGrammar = (function () {
             }
           ]
         },
-        // HTML5 also ends comments at `--!>` (the comment-end-bang state, kept
-        // for legacy compatibility); this grammar serves html, so accept both.
-        hljs.COMMENT(
-          /<!--/,
-          /--!?>/
-        ),
+        XML_COMMENT,
         {
           begin: /<!\[CDATA\[/,
           end: /\]\]>/,
@@ -159,7 +166,7 @@ var hljsGrammar = (function () {
           keywords: { name: 'style' },
           contains: [ TAG_INTERNALS ],
           starts: {
-            end: /<\/style>/,
+            end: /<\/style\s*>/,
             returnEnd: true,
             subLanguage: 'css'
           }
@@ -172,7 +179,7 @@ var hljsGrammar = (function () {
           keywords: { name: 'script' },
           contains: [ TAG_INTERNALS ],
           starts: {
-            end: /<\/script>/,
+            end: /<\/script\s*>/,
             returnEnd: true,
             subLanguage: 'javascript'
           }
@@ -210,17 +217,15 @@ var hljsGrammar = (function () {
           begin: regex.concat(
             /<\//,
             regex.lookahead(regex.concat(
-              TAG_NAME_RE, />/
+              // whitespace is allowed before the `>`: `</a >`, `</a\n>`
+              TAG_NAME_RE, /\s*>/
             ))
           ),
+          end: />/,
           contains: [
             {
               className: 'name',
               begin: TAG_NAME_RE,
-            },
-            {
-              begin: />/,
-              endsParent: true
             }
           ]
         }

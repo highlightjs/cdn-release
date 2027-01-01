@@ -1,4 +1,4 @@
-/*! `kotlin` grammar for Highlight.js v12.0.0-beta.1 */
+/*! `kotlin` grammar for Highlight.js v12.0.0-beta.2 */
 var hljsGrammar = (function () {
   'use strict';
 
@@ -22,6 +22,10 @@ var hljsGrammar = (function () {
         'Byte Short Char Int Long Boolean Float Double Void Unit Nothing',
       literal:
         'true false null'
+    };
+    // `any text` can be used as a name, and is not searched for keywords
+    const QUOTED_IDENT_MODE = {
+      match: /`[^`\n]+`/
     };
     const KEYWORDS_WITH_LABEL = {
       className: 'keyword',
@@ -170,6 +174,7 @@ var hljsGrammar = (function () {
         ),
         hljs.C_LINE_COMMENT_MODE,
         KOTLIN_NESTED_COMMENT,
+        QUOTED_IDENT_MODE,
         KEYWORDS_WITH_LABEL,
         LABEL,
         ANNOTATION_USE_SITE,
@@ -186,6 +191,7 @@ var hljsGrammar = (function () {
               returnBegin: true,
               contains: [ hljs.inherit(hljs.UNDERSCORE_TITLE_MODE, { scope: "title.function" }) ]
             },
+            hljs.inherit(QUOTED_IDENT_MODE, { scope: 'title.function' }),
             {
               className: 'type',
               begin: /</,
@@ -213,6 +219,7 @@ var hljsGrammar = (function () {
                 KOTLIN_NESTED_COMMENT,
                 ANNOTATION_USE_SITE,
                 ANNOTATION,
+                QUOTED_IDENT_MODE,
                 STRING,
                 hljs.C_NUMBER_MODE
               ]

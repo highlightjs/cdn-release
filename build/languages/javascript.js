@@ -1,4 +1,4 @@
-/*! `javascript` grammar for Highlight.js v12.0.0-beta.1 */
+/*! `javascript` grammar for Highlight.js v12.0.0-beta.2 */
 var hljsGrammar = (function () {
   'use strict';
 
@@ -560,6 +560,19 @@ var hljsGrammar = (function () {
       return regex.concat("(?!", list.join("|"), ")");
     }
 
+    // Matches what precedes an arrow function's `=>`: either a parenthesised
+    // parameter list or a bare identifier (`x => ...`). The parameter list may
+    // contain nested parenthesised expressions (defaults, destructuring, ...),
+    // so the pattern allows up to two levels of nesting inside the outer
+    // parentheses; the third level is the outer list itself.
+    const FUNC_LEAD_IN_RE = '(\\(' +
+      '[^()]*(\\(' +
+      '[^()]*(\\(' +
+      '[^()]*' +
+      '\\)[^()]*)*' +
+      '\\)[^()]*)*' +
+      '\\)|' + hljs.UNDERSCORE_IDENT_RE + ')\\s*=>';
+
     const FUNCTION_CALL = {
       match: regex.concat(
         /\b/,
@@ -571,6 +584,25 @@ var hljsGrammar = (function () {
         ].map(x => `${x}\\s*\\(`)),
         IDENT_RE$1, regex.lookahead(/\s*\(/)),
       className: "title.function",
+    };
+
+    // `async (params) => ...` is an arrow function, not a call named `async`.
+    // Placed before FUNCTION_CALL so the keyword wins inside call arguments
+    // and object literals, where the value-container arrow mode never runs.
+    // The lookahead forbids quotes and comment starters inside the parameter
+    // list, so a `=>` inside a string or comment in a plain call such as
+    // `async(") =>")` does not turn `async` into a keyword. Arrows with
+    // string or comment defaults keep their main behavior (function title).
+    const ASYNC_ARROW = {
+      match: [
+        /(?<![A-Za-z0-9_$])async\b/,
+        /[ \t]*/,
+        regex.lookahead(regex.concat(regex.either(
+          /\((?:[^()"'\/`]|\([^()"'\/`]*\))*\)/,
+          hljs.UNDERSCORE_IDENT_RE
+        ), /\s*=>/))
+      ],
+      scope: { 1: "keyword" }
     };
 
     const PROPERTY_ACCESS = {
@@ -601,14 +633,6 @@ var hljsGrammar = (function () {
         PARAMS
       ]
     };
-
-    const FUNC_LEAD_IN_RE = '(\\(' +
-      '[^()]*(\\(' +
-      '[^()]*(\\(' +
-      '[^()]*' +
-      '\\)[^()]*)*' +
-      '\\)[^()]*)*' +
-      '\\)|' + hljs.UNDERSCORE_IDENT_RE + ')\\s*=>';
 
     const FUNCTION_VARIABLE = {
       match: [
@@ -771,6 +795,7 @@ var hljsGrammar = (function () {
           className: { 1: "title.function" },
           contains: [ PARAMS ]
         },
+        ASYNC_ARROW,
         FUNCTION_CALL,
         UPPER_CASE_CONSTANT,
         CLASS_OR_EXTENDS,

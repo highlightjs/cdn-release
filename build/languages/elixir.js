@@ -1,4 +1,4 @@
-/*! `elixir` grammar for Highlight.js v12.0.0-beta.1 */
+/*! `elixir` grammar for Highlight.js v12.0.0-beta.2 */
 var hljsGrammar = (function () {
   'use strict';
 
@@ -80,8 +80,26 @@ var hljsGrammar = (function () {
       match: ESCAPES_RE,
       scope: "char.escape",
     };
+    // Leave the newline available to the heredoc closing matcher.
+    const HEREDOC_ESCAPE = {
+      match: /\\(?:[^\n]|(?=\n))/,
+      scope: "char.escape",
+    };
     const SIGIL_DELIMITERS = '[/|([{<"\']';
+    const DOUBLE_QUOTED_HEREDOC_END = /\n[ \t]*"""/;
+    const SINGLE_QUOTED_HEREDOC_END = /\n[ \t]*'''/;
     const SIGIL_DELIMITER_MODES = [
+      // heredocs come first, or `"` and `'` would match their opening quotes
+      {
+        begin: /"""/,
+        end: DOUBLE_QUOTED_HEREDOC_END,
+        escapeEnd: /"""/
+      },
+      {
+        begin: /'''/,
+        end: SINGLE_QUOTED_HEREDOC_END,
+        escapeEnd: /'''/
+      },
       {
         begin: /"/,
         end: /"/
@@ -115,10 +133,10 @@ var hljsGrammar = (function () {
         end: />/
       }
     ];
-    const escapeSigilEnd = (end) => {
+    const escapeSigilEnd = ({ end, escapeEnd = end }) => {
       return {
         scope: "char.escape",
-        begin: regex.concat(/\\/, end),
+        begin: regex.concat(/\\/, escapeEnd),
       };
     };
     const LOWERCASE_SIGIL = {
@@ -126,8 +144,8 @@ var hljsGrammar = (function () {
       begin: '~[a-z]' + '(?=' + SIGIL_DELIMITERS + ')',
       contains: SIGIL_DELIMITER_MODES.map(x => hljs.inherit(x,
         { contains: [
-          escapeSigilEnd(x.end),
-          BACKSLASH_ESCAPE,
+          escapeSigilEnd(x),
+          x.escapeEnd ? HEREDOC_ESCAPE : BACKSLASH_ESCAPE,
           SUBST
         ] }
       ))
@@ -137,7 +155,7 @@ var hljsGrammar = (function () {
       className: 'string',
       begin: '~[A-Z]' + '(?=' + SIGIL_DELIMITERS + ')',
       contains: SIGIL_DELIMITER_MODES.map(x => hljs.inherit(x,
-        { contains: [ escapeSigilEnd(x.end) ] }
+        { contains: [ escapeSigilEnd(x) ] }
       ))
     };
 
@@ -150,8 +168,8 @@ var hljsGrammar = (function () {
             {
               end: regex.concat(x.end, /[uismxfU]{0,7}/),
               contains: [
-                escapeSigilEnd(x.end),
-                BACKSLASH_ESCAPE,
+                escapeSigilEnd(x),
+                x.escapeEnd ? HEREDOC_ESCAPE : BACKSLASH_ESCAPE,
                 SUBST
               ]
             }
@@ -162,7 +180,7 @@ var hljsGrammar = (function () {
           contains: SIGIL_DELIMITER_MODES.map(x => hljs.inherit(x,
             {
               end: regex.concat(x.end, /[uismxfU]{0,7}/),
-              contains: [ escapeSigilEnd(x.end) ]
+              contains: [ escapeSigilEnd(x) ]
             })
           )
         }
@@ -186,7 +204,7 @@ var hljsGrammar = (function () {
         },
         {
           begin: /~S"""/,
-          end: /"""/,
+          end: DOUBLE_QUOTED_HEREDOC_END,
           contains: [] // override default
         },
         {
@@ -196,7 +214,7 @@ var hljsGrammar = (function () {
         },
         {
           begin: /~S'''/,
-          end: /'''/,
+          end: SINGLE_QUOTED_HEREDOC_END,
           contains: [] // override default
         },
         {
@@ -230,9 +248,18 @@ var hljsGrammar = (function () {
       beginKeywords: 'defimpl defmodule defprotocol defrecord',
       end: /\bdo\b|$|;/
     });
+    // ?a, ?", ?#, ?\n, ?\x41, ?\u{1F600}; the lookbehind skips the `?` that ends
+    // a name, as in `valid?("x")`
     const CHAR_LITERAL = {
       scope: 'string',
-      match: /\?'/,
+      match: regex.concat(
+        /(?<![\w?!])\?/,
+        regex.either(
+          /\\[xu](\{[\da-fA-F]{1,6}\}|[\da-fA-F]{1,4})/,
+          /\\\S/,
+          /[^\s\\][\uDC00-\uDFFF]?/ // may be a surrogate pair
+        )
+      )
     };
     const ELIXIR_DEFAULT_CONTAINS = [
       CHAR_LITERAL,

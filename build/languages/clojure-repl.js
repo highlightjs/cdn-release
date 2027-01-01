@@ -1,4 +1,4 @@
-/*! `clojure-repl` grammar for Highlight.js v12.0.0-beta.1 */
+/*! `clojure-repl` grammar for Highlight.js v12.0.0-beta.2 */
 var hljsGrammar = (function () {
   'use strict';
 
@@ -11,20 +11,19 @@ var hljsGrammar = (function () {
   Category: lisp
   */
 
+  const INPUT_LINE = {
+    // Namespace prompts, bare prompts, and indented #_=> continuation prompts.
+    begin: /^(?:[\w.-]+|\s*#_)?=>/,
+    beginScope: "meta.prompt",
+    end: /$/,
+    subLanguage: "clojure"
+  };
+
   /** @type LanguageFn */
-  function clojureRepl(hljs) {
+  function clojureRepl() {
     return {
-      name: 'Clojure REPL',
-      contains: [
-        {
-          className: 'meta.prompt',
-          begin: /^([\w.-]+|\s*#_)?=>/,
-          starts: {
-            end: /$/,
-            subLanguage: 'clojure'
-          }
-        }
-      ]
+      name: "Clojure REPL",
+      contains: [INPUT_LINE]
     };
   }
 
